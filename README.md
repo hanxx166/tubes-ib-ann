@@ -1,6 +1,6 @@
 <div align="center">
 
-# Tugas Besar Inteligensi Buatan — Eksplorasi Artificial Neural Network
+# Tugas Besar Inteligensi Buatan - Eksplorasi Artificial Neural Network
 
 **Program Studi Teknik Informatika · Institut Teknologi Sumatera**  
 Tahun Ajaran 2026/2027 Semester Gasal
