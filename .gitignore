@@ -11,10 +11,8 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-# Dataset milik branch diabetes-ann (tidak dipakai di branch students-ann)
-Data/Data2/
-
 # Generated experiment output
+hasil_eksperimen_diabetes.csv
 outputs/
 *.keras
 *.h5

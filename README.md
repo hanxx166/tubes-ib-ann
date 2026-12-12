@@ -8,7 +8,7 @@ Tahun Ajaran 2026/2027 Semester Gasal
 ![Model](https://img.shields.io/badge/Model-Artificial%20Neural%20Network-1f6feb?style=flat-square)
 ![Bahasa](https://img.shields.io/badge/Bahasa-Python-2ea043?style=flat-square)
 ![Students](https://img.shields.io/badge/Students%20Notebook-Selesai-success?style=flat-square)
-![Diabetes](https://img.shields.io/badge/Diabetes%20Notebook-Kerangka-orange?style=flat-square)
+![Diabetes](https://img.shields.io/badge/Diabetes%20Notebook-Dikerjakan-orange?style=flat-square)
 
 </div>
 
@@ -19,8 +19,8 @@ Tahun Ajaran 2026/2027 Semester Gasal
 1. [Identitas Kelompok](#1-identitas-kelompok)
 2. [Ringkasan Proyek](#2-ringkasan-proyek)
 3. [Struktur Repository](#3-struktur-repository)
-4. [Cara Membuka Notebook](#4-cara-membuka-notebook)
-5. [Hasil Eksperimen (Students)](#5-hasil-eksperimen-students)
+4. [Instalasi dan Menjalankan Notebook](#4-instalasi-dan-menjalankan-notebook)
+5. [Hasil Eksperimen Students](#5-hasil-eksperimen-students)
 6. [Status Pengerjaan](#6-status-pengerjaan)
 
 ---
@@ -51,19 +51,12 @@ Proyek ini mengeksplorasi dan memodifikasi model Artificial Neural Network (ANN)
 
 | Dataset | Jenis klasifikasi | Target | Notebook |
 | :-- | :-- | :-- | :-- |
-| Predict Students' Dropout and Academic Success | Multi-class | `Target` (Dropout, Enrolled, Graduate) | [Notebooks/Students_ANN.ipynb](./Notebooks/Students_ANN.ipynb) |
-| CDC Diabetes Health Indicators | Binary-class | `Diabetes_binary` | [Diabetes_ANN.ipynb](./Diabetes_ANN.ipynb) |
+| Predict Students' Dropout and Academic Success | Multi-class | `Target` (Dropout, Enrolled, Graduate) | [Students_ANN.ipynb](./Notebooks/Students_ANN.ipynb) |
+| CDC Diabetes Health Indicators | Binary-class | `Diabetes_binary` | [Diabetes_ANN.ipynb](./Notebooks/Diabetes_ANN.ipynb) |
 
 Notebook disusun dengan kerangka pemahaman data, preprocessing, pembagian data, baseline ANN, eksperimen modifikasi, evaluasi, serta analisis dan kesimpulan. Detail preprocessing dan eksperimen disesuaikan dengan karakter dataset masing-masing.
 
 Untuk dataset Diabetes tersedia dua pilihan file: data penuh yang tidak seimbang dan versi 50:50 yang seimbang. Pilihan file, alasan, serta dampaknya terhadap preprocessing dan evaluasi akan dicatat di notebook Diabetes.
-
-### Status notebook Students
-
-Notebook Students telah **selesai** dan dipindahkan ke folder `Notebooks/`.
-Isinya mencakup pemahaman data, preprocessing, dua varian eksperimen, eksperimen
-terkontrol (7 konfigurasi × 5 seed × 2 varian = 70 pelatihan), evaluasi test set,
-dan kesimpulan. Hasil lengkapnya ada di bagian [5. Hasil Eksperimen](#5-hasil-eksperimen-students).
 
 ---
 
@@ -72,88 +65,79 @@ dan kesimpulan. Hasil lengkapnya ada di bagian [5. Hasil Eksperimen](#5-hasil-ek
 ```text
 .
 ├── README.md
-├── environment.yml                            # Dependensi dan environment Conda
-├── run-notebook.sh                            # Launcher notebook Students
+├── environment.yml                             # Dependensi dan environment Conda
 ├── Notebooks/
-│   └── Students_ANN.ipynb                     # Eksplorasi ANN multi-class (selesai)
-├── Diabetes_ANN.ipynb                         # Kerangka eksplorasi ANN binary
+│   ├── Students_ANN.ipynb                      # Eksplorasi ANN multiclass
+│   └── Diabetes_ANN.ipynb                      # Eksplorasi ANN binary
 ├── Data/
 │   ├── Data1/
 │   │   └── Predict_Students'_Dropout_and_Academic_Success.csv
 │   └── Data2/
 │       ├── diabetes_binary_health_indicators_BRFSS2015.csv
-│       ├── diabetes_binary_5050split_health_indicators_BRFSS2015.csv
-│       └── diabetes_012_health_indicators_BRFSS2015.csv
+│       └── diabetes_binary_5050split_health_indicators_BRFSS2015.csv
 └── Spek-Tubes/
     └── Minggu ke-13_Spesifikasi Tugas Besar (UAS).pdf
 ```
 
 ---
 
-## 4. Cara Membuka Notebook
+## 4. Instalasi dan Menjalankan Notebook
 
-Notebook dapat dibuka melalui Jupyter Notebook, JupyterLab, atau Google Colab.
+### Prasyarat
 
-### Environment (disarankan)
+- Git
+- Miniconda atau Anaconda
+
+Clone repository (atau buka terminal pada repository yang sudah ada), lalu pindah ke direktori utama repository. Buat dan aktifkan environment dari `environment.yml`:
 
 ```bash
 conda env create -f environment.yml
 conda activate tubes-ann
 ```
 
-Environment tersebut memasang Python 3.11, TensorFlow, pustaka analisis, dan
-`ipykernel`. Jika environment belum muncul di daftar kernel:
+Environment tersebut memasang Python, TensorFlow, pustaka analisis, dan `ipykernel`. Pilih salah satu cara berikut untuk membuka notebook.
+
+### Menggunakan VS Code
+
+1. Buka folder utama repository di VS Code.
+2. Pasang ekstensi **Python** dan **Jupyter** dari Microsoft jika belum tersedia.
+3. Buka `Notebooks/Diabetes_ANN.ipynb` atau `Notebooks/Students_ANN.ipynb`.
+4. Klik **Select Kernel** di kanan atas notebook dan pilih environment Conda `tubes-ann`.
+
+VS Code dapat menjalankan notebook dengan `ipykernel`; JupyterLab tidak perlu dipasang. Jika environment belum muncul di daftar kernel, jalankan perintah berikut setelah mengaktifkan environment:
 
 ```bash
 python -m ipykernel install --user --name tubes-ann --display-name "Python (tubes-ann)"
 ```
 
-### Menjalankan notebook Students
+Panduan resmi: [Jupyter Notebooks di VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks).
 
-Notebook Students memakai path relatif `../Data/Data1/...`, sehingga **harus
-dijalankan dari dalam folder `Notebooks/`**. Menjalankannya dari direktori lain
-akan menghasilkan `FileNotFoundError`.
+### Menggunakan Jupyter di browser
 
-```bash
-cd Notebooks
-jupyter notebook Students_ANN.ipynb
-```
-
-Atau gunakan launcher yang sudah disiapkan:
+JupyterLab dan Jupyter Notebook klasik adalah pilihan antarmuka; keduanya tidak diperlukan jika memakai VS Code. Untuk JupyterLab, pasang dan jalankan dari environment `tubes-ann`:
 
 ```bash
-./run-notebook.sh
+python -m pip install jupyterlab
+jupyter lab
 ```
 
-Untuk menjalankan ulang seluruh notebook dari terminal:
+Atau gunakan antarmuka klasik:
 
 ```bash
-cd Notebooks
-jupyter nbconvert --to notebook --execute --inplace Students_ANN.ipynb \
-  --ExecutePreprocessor.kernel_name=tubes-ann
+python -m pip install notebook
+jupyter notebook
 ```
 
-### Export ke PDF
+Di antarmuka yang dipilih, buka notebook dari folder `Notebooks/`. Jalankan sel dari atas ke bawah. Jika menjalankan ulang setelah mengubah konfigurasi, restart kernel lalu jalankan semua sel agar variabel memakai konfigurasi terbaru. Jalankan Jupyter dari direktori utama repository supaya folder `Data/` mudah ditemukan.
 
-```bash
-cd Notebooks
-jupyter nbconvert Students_ANN.ipynb --to pdf \
-  --output "BitUtara_124140217_124140163_124140008_ModelANN"
-```
-
-Jika `--to pdf` gagal karena LaTeX belum terpasang, gunakan HTML lalu cetak ke
-PDF dari browser:
-
-```bash
-jupyter nbconvert Students_ANN.ipynb --to html
-```
-
-Notebook Diabetes masih berupa kerangka; sel `TODO` perlu dilengkapi sebelum
-seluruh alur dapat dijalankan.
+Notebook dapat dibuka di Google Colab juga, tetapi Colab tidak membaca `environment.yml` secara otomatis. Pastikan folder `Data/` tersedia dengan susunan yang sama dan instal pustaka yang belum tersedia di runtime Colab.
 
 ---
 
-## 5. Hasil Eksperimen (Students)
+## 5. Hasil Eksperimen Students
+
+Bagian ini merangkum hasil notebook Students (multi-class). Notebook Diabetes
+masih dalam pengerjaan.
 
 ### Skema eksperimen
 
@@ -211,11 +195,11 @@ Jaringan **paling kecil** (32-16) mengungguli 128-64 dan 256-128. Dengan hanya
 
 | Materi | Hasil / tautan |
 | :-- | :-- |
-| Notebook Students | [Notebooks/Students_ANN.ipynb](./Notebooks/Students_ANN.ipynb) |
-| Notebook Diabetes | [Diabetes_ANN.ipynb](./Diabetes_ANN.ipynb) |
-| PDF hasil eksplorasi Students | Belum dibuat |
-| Laporan PDF | Belum dibuat |
-| Video presentasi | Belum dibuat |
+| Notebook Students | [Students_ANN.ipynb](./Notebooks/Students_ANN.ipynb) |
+| Notebook Diabetes | [Diabetes_ANN.ipynb](./Notebooks/Diabetes_ANN.ipynb) |
+| Hasil evaluasi Students | Lihat tabel di atas |
+| Laporan PDF | Akan dilengkapi |
+| Video presentasi | Akan dilengkapi |
 
 ---
 
