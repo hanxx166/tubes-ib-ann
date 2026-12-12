@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset milik branch diabetes-ann (tidak dipakai di branch students-ann)
+Data/Data2/
+
+# Generated experiment output
+outputs/
+*.keras
+*.h5
+
+# Automatically generated local dependency snapshot
+condaenv.*.requirements.txt
+
+# OS files
+.DS_Store
+Thumbs.db
