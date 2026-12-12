@@ -1,0 +1,16 @@
+name: tubes-ann
+
+channels:
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+  - ipykernel
+  - pip:
+      - tensorflow
+      - numpy
+      - pandas
+      - matplotlib
+      - seaborn
+      - scikit-learn

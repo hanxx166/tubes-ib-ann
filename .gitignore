@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated experiment output
+hasil_eksperimen_diabetes.csv
+outputs/
+*.keras
+*.h5
+
+# Automatically generated local dependency snapshot
+condaenv.*.requirements.txt
+
+# OS files
+.DS_Store
+Thumbs.db
